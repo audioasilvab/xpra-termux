@@ -26,8 +26,7 @@ Xpra arranca su propio servidor X virtual (`Xvfb`) y sirve el **cliente HTML5
 oficial** desde el mismo proceso, además de permitir el uso del cliente nativo
 de Windows.
 
-Este repositorio usa la **Opción B**: el bundle portable precompilado se
-commitea dentro de `dist/`, así que no necesitas compilar Xpra ni descargar un
+Este repositorio usa el bundle portable precompilado dentro de `dist/`, así que no necesitas compilar Xpra ni descargar un
 release. Al clonar el repositorio ya tienes todo lo necesario.
 
 Incluye:
