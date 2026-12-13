@@ -118,13 +118,6 @@ git commit -m "Actualizar bundle portable"
 La guía para crear el bundle desde una instalación ya compilada está en
 [`xpra-portable.md`](xpra-portable.md).
 
-## Por qué la Opción B
-
-- El bundle viaja en el clon: no dependes de GitHub Releases ni de su API.
-- El `.tar.gz` actual ronda los 9 MB; descomprimido ocupa unos 30 MB.
-- Si el `.tar.gz` supera los 50 MB, considera Git LFS.
-- Para actualizar, regenera el bundle, actualiza el `.sha256` y commitea ambos.
-
 ## Cliente nativo de Windows
 
 El bundle incluye soporte `lz4`. Si el cliente de Windows muestra
