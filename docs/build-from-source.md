@@ -1,7 +1,5 @@
 # Compilar Xpra nativo en Termux (sin proot-distro)
 
-> Volver a la portada: [`README.md`](../README.md).
-
 Guía para ejecutar **Xpra** de forma nativa en Termux y abrir aplicaciones X11
 desde el **cliente HTML5 oficial de Xpra** en el navegador.
 
