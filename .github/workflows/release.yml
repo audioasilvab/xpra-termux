@@ -1,0 +1,46 @@
+# Workflow opcional para la Opción B.
+#
+# No compila nada: publica como release el bundle que ya está commiteado en
+# dist/. Si no usas releases, puedes ignorar o borrar este archivo.
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*-termux"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Localizar bundle y checksum
+        run: |
+          VERSION="$(cat VERSION)"
+          BUNDLE="$(find dist -maxdepth 1 -name 'xpra-portable-*.tar.gz' -print -quit)"
+          if [ -z "$BUNDLE" ]; then
+            echo "No se encontró ningún bundle en dist/" >&2
+            exit 1
+          fi
+          if [ ! -f "$BUNDLE.sha256" ]; then
+            echo "Falta $BUNDLE.sha256" >&2
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "BUNDLE=$BUNDLE" >> "$GITHUB_ENV"
+
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${VERSION}-termux" \
+            "$BUNDLE" \
+            "$BUNDLE.sha256" \
+            --title "Xpra ${VERSION} para Termux" \
+            --notes-file CHANGELOG.md

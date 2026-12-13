@@ -1,0 +1,19 @@
+# Builds y entornos
+build/
+xpra-build/
+.venv/
+venv/
+xpra-portable/
+xpra-html5/
+
+# Logs y cachés
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Dist: Opción B. El bundle y su checksum SÍ se commitean.
+# No añadas dist/*.tar.gz ni dist/*.sha256 aquí.
+
+# Sistema
+.DS_Store
